@@ -1,200 +1,91 @@
-<div align="center">
+# Mahmoudi portfolio
 
-# Farid Mahmoudi
+Source for [mahmoudi.ma](https://mahmoudi.ma), Farid Mahmoudi's portfolio and blog. Astro generates the public pages at build time. React handles interactive features in the browser, and a PHP endpoint handles contact form submissions on the host. The portfolio requires no application database or Node.js server in production.
 
-### AI research. Practical software. Thoughtful interfaces.
+## Quick start
 
-First-year PhD student in Artificial Intelligence<br>
-Master's in Big Data & Cloud Computing
-
-**[Explore the portfolio](https://mahmoudi.ma)** · **[About me](https://mahmoudi.ma/about/)** · **[Get in touch](https://mahmoudi.ma/contact/)**
-
-![Astro](https://img.shields.io/badge/Astro-6-BC52EE?style=flat-square&logo=astro&logoColor=white)
-![React](https://img.shields.io/badge/React-19-149ECA?style=flat-square&logo=react&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-0F172A?style=flat-square&logo=tailwindcss&logoColor=38BDF8)
-
-</div>
-
----
-
-## The project
-
-The source behind **[mahmoudi.ma](https://mahmoudi.ma)**: my personal portfolio for AI projects, web applications, and workflow automation. It brings selected work, professional experience, education, writing, and ways to get in touch into one place.
-
-The implementation combines statically generated Astro pages with React components for interactive features. A PHP contact endpoint supports deployment on Apache/cPanel without a Node.js server in production.
-
-## What you can explore
-
-| Area | What's inside |
-| :--- | :--- |
-| [Selected work](https://mahmoudi.ma/#work) | Project context, technology stacks, and links to live sites or source code |
-| [About](https://mahmoudi.ma/about/) | My background, current studies, and CV access |
-| [Services](https://mahmoudi.ma/services/) | Web development, AI solutions, and workflow automation |
-| [Playground](https://mahmoudi.ma/playground/) | Interactive tools and experiments |
-| [Blog](https://mahmoudi.ma/blog/) | Technical writing and project notes |
-| [Contact](https://mahmoudi.ma/contact/) | A contact form backed by server-side validation and rate limiting |
-
-The interface includes light and dark themes, responsive navigation, and reduced-motion support.
-
-## Engineering decisions
-
-- **Static pages, selective interactivity.** Astro handles page generation; React powers interactive features where needed. The portfolio can be hosted as static assets alongside PHP.
-- **An explicit image pipeline.** Sharp generates responsive WebP variants before development and production builds. A shared manifest provides image dimensions and `srcset` values for Astro and React components.
-- **Validation at the server boundary.** The contact endpoint validates input, rejects email header control characters, limits request and field sizes, and uses a honeypot plus persistent rate limits.
-- **Mail-independent verification.** Contact tests exercise validation, rate limits, concurrent access, and HTTP behavior without sending real messages.
-- **Content-aware CV access.** The About page offers a download when `public/resume.pdf` exists and an email request otherwise. The legacy `/motivation/` route remains an alias for About.
-
-## Run locally
-
-**Requirements:** Node.js `>=22.12.0` and npm. PHP is only needed to run the contact endpoint or its tests; Python 3 is needed for the HTTP test suite.
+From the repository root, use Node.js 22.12.0 or later and npm 9.6.5 or later. CI uses Node.js 22. The portfolio runs locally without environment variables, deployment credentials, or the trekking submodule.
 
 ```sh
-git clone https://github.com/MAHMOUDIFARID/portfoliowebsite.git
-cd portfoliowebsite
 npm ci
 npm run dev
 ```
 
-Open the local URL printed by Astro, usually `http://localhost:4321`.
-
-To build and preview the **portfolio on its own**:
+Open the local URL printed by Astro. To build and serve the same static output that CI deploys, stop the development server and run:
 
 ```sh
 npm run build:portfolio
 npm run preview
 ```
 
-Astro's development and preview servers do not execute PHP. Test actual contact-form delivery on PHP-enabled hosting.
+The output directory is `dist/`. Both Astro servers serve the frontend. To exercise the PHP endpoint locally, use the HTTP test below.
 
-## Commands
+## Repository guide
 
-| Command | Purpose |
-| :--- | :--- |
-| `npm run dev` | Generate optimized images and start the portfolio development server |
-| `npm run build:portfolio` | Generate images and build the portfolio into `dist/` |
-| `npm run preview` | Preview the existing production build |
-| `npm run optimize:images` | Regenerate responsive WebP assets and their manifest |
-| `npm run test:contact` | Run PHP validation and concurrency tests |
-| `python tests/contact_http.py` | Run HTTP checks against an isolated local PHP server |
-| `npm run build` | Build the portfolio and the optional trekking companion project |
-| `npm run build:trekking` | Build and copy only the companion site into `dist/marocsaharatrekking/` |
+| Path | Responsibility |
+| --- | --- |
+| [src/pages/](src/pages/) | File-based routes for the portfolio, services, contact form, playground, blog, editor, and legal pages. |
+| [src/layouts/](src/layouts/) and [src/styles/](src/styles/) | Shared document layout, theme initialization, and global styles. |
+| [src/components/](src/components/) | Portfolio content and interactive React components. The playground currently lists one tool, a browser-based image-to-PDF converter. |
+| [src/content.config.ts](src/content.config.ts) | Markdown collection and front matter schema used to build the blog index and article pages. |
+| [public/](public/) | Files copied into the build, including media, the PHP endpoint, and Apache configuration. |
+| [scripts/](scripts/) and [tests/](tests/) | Asset generation, packaging, upload rules, and regression checks. |
+| [python_backend/app.py](python_backend/app.py) | Separate Flask media service with health, metadata, and download endpoints. The portfolio workflow does not deploy it, and the playground does not list the downloader. |
 
-## Repository map
+The [npm lockfile](package-lock.json) resolves Astro 6.3.3, React 19.2.6, Tailwind CSS 4.3.0, and TypeScript 6.0.3. [Astro configuration](astro.config.mjs) registers React and the Tailwind Vite plugin.
 
-```text
-.
-├── public/
-│   ├── api/contact.php          # Portfolio contact endpoint
-│   ├── optimized/               # Generated WebP variants; ignored by Git
-│   └── ...                      # Original images, logos, fonts, and .htaccess
-├── src/
-│   ├── components/              # Astro and React UI components
-│   ├── data/image-manifest.json # Generated image metadata
-│   ├── layouts/                 # Shared document layout and theme setup
-│   ├── lib/images.ts            # Image manifest lookup
-│   ├── pages/                   # File-based routes
-│   └── styles/                  # Global styles and theme tokens
-├── scripts/
-│   ├── optimize-images.mjs      # Responsive image generation
-│   └── build-trekking.mjs       # Optional companion build integration
-├── tests/
-│   ├── contact.php              # Validation and concurrency checks
-│   └── contact_http.py          # HTTP endpoint checks
-└── astro.config.mjs
+## Editing content
+
+**Portfolio pages.** Start with the route in `src/pages/` and follow its component imports. For example, [the home page](src/pages/index.astro) composes the profile, projects, experience, and education sections. The home page newsletter form submits to FormSubmit, independently of the PHP contact form.
+
+**Images.** The development and build scripts run [the Sharp optimizer](scripts/optimize-images.mjs) before Astro. It writes responsive variants under `public/optimized/` and updates the tracked [image manifest](src/data/image-manifest.json). When changing an image handled by the optimizer, review the manifest diff alongside the source image.
+
+**Blog posts.** Add a Markdown file such as `src/content/blog/field-notes.md`, creating the directory if needed. The following is a minimal post:
+
+```markdown
+---
+title: "Field notes"
+description: "Notes from a model evaluation."
+pubDate: 2026-01-15
+---
+
+The evaluation compares two model configurations.
 ```
 
-## Content workflow
+The next build generates `/blog/field-notes/`. The schema also accepts `updatedDate`, `tags`, and `image`. A fresh checkout contains no posts, so Astro reports an empty collection and still builds the blog index.
 
-**Pages and components:** edit routes under `src/pages/` and their UI in `src/components/`. Shared presentation lives in `src/layouts/` and `src/styles/`.
+The browser editor at `/admin/` provides a second publishing path. It creates or updates a Markdown file on `main` through the GitHub Contents API. The page is public. GitHub authorizes the write using a token entered by the editor with permission to write repository contents. Drafts persist in browser local storage. The token stays in memory and is cleared after a successful publish or page reload. Fork maintainers should review the target repository and branch in [the editor component](src/components/AdminBlogReact.tsx) before publishing.
 
-**Images:** keep original assets in `public/`, register optimized assets in `scripts/optimize-images.mjs`, then run `npm run optimize:images`. Commit the updated manifest with source changes; generated files under `public/optimized/` are rebuilt locally.
+## Contact endpoint
 
-**CV:** place the current PDF at `public/resume.pdf` and rebuild to enable the download link.
+`POST /api/contact.php` accepts JSON with required fields `name`, `email`, and `message`, plus an optional `subject`. Responses contain `success` and `message`. The handler validates the sender address, rejects control characters in header fields, checks the origin when supplied, and rate-limits requests using files in PHP's temporary directory. Rate-limited requests receive HTTP 429 with a `Retry-After` header.
 
-## Automatic deployment
+Hosting requires PHP with a writable temporary directory and a working `mail()` transport. When deploying to another domain, review the fixed recipient and allowed origins in [the handler](public/api/contact.php).
 
-`.github/workflows/deploy-cpanel.yml` checks and builds the standalone portfolio on every push to `main`. Once FTP secrets are configured, it uploads `dist/` to the FTP account's existing `public_html/` directory using explicit FTPS on port 21. You can also start it from **Actions → Deploy portfolio to cPanel → Run workflow** on `main`.
+## Testing
 
-In **Settings → Secrets and variables → Actions → New repository secret**, add:
-
-| Secret | Value |
-| :--- | :--- |
-| `FTP_SERVER` | `giant.naja7host.com` (hostname only; verified FTPS certificate) |
-| `FTP_USERNAME` | `mahmoudi` |
-| `FTP_PASSWORD` | The password for that FTP account |
-
-The supplied alias `ftp.mahmoudi.ma` resolves to the same server, but its FTPS certificate is issued for `giant.naja7host.com`; use the verified hostname above.
-
-Until all three secrets are present, the workflow runs tests and the build, then skips the upload with a warning. A successful build with that warning does **not** mean the live site was updated. Adding secrets does not itself trigger deployment; run the workflow manually or push another commit.
-
-The workflow checks the PHP contact endpoint and exercises the upload rules against local fixtures before building. FTPS verifies the server certificate and encrypts both credentials and transfers. If certificate verification fails, obtain the correct FTP hostname from the hosting provider instead of disabling verification.
-
-Assets upload before HTML, with temporary files used during transfer. Deployments run one at a time. Remote-only files, old hashed assets, `marocsaharatrekking/`, and `.well-known/` are preserved. This is not an atomic whole-site release: a failed upload can leave a partial update, and removing a source file does not delete its deployed copy. Re-run a failed deployment; review obsolete hosted files separately when removing a page or endpoint.
-
-The destination assumes the main FTP account starts in `/home/mahmoudi`, with the website in `public_html`. If you switch to an FTP account rooted directly in the website directory, update `cd public_html` in `scripts/deploy-cpanel.lftp` accordingly.
-
-## Deploy to cPanel
-
-1. Run `npm run build:portfolio` for the main site, or the combined build described below when the companion project is available.
-2. Back up the current hosting files, then upload the **contents** of `dist/` to `public_html/`, including hidden `.htaccess` files.
-3. Merge/overwrite the generated files. Preserve separately deployed directories such as `marocsaharatrekking/` when updating only the portfolio.
-4. Verify page navigation, assets, and contact-form delivery on the deployed domain.
-
-The portfolio contact endpoint requires **PHP 7.4+**, working local `mail()` delivery, and a writable private temporary directory. Its recipient is `contact@mahmoudi.ma`. Deployment ZIPs and generated build output stay outside Git tracking.
-
-<details>
-<summary><strong>Contact endpoint: operational details and tests</strong></summary>
-
-The endpoint accepts JSON and applies these limits per 15-minute window:
-
-| Scope | Limit |
-| :--- | ---: |
-| Requests per IP | 30 |
-| Message attempts per IP | 5 |
-| Message attempts for one email within that IP | 3 |
-
-Counters persist across PHP workers using locked files in the server's private temporary directory. If storage is unavailable, the endpoint returns `503` without sending mail.
-
-Limits use `REMOTE_ADDR`. When a CDN or reverse proxy is involved, configure the real client IP at the web-server level instead of trusting arbitrary forwarding headers in PHP.
-
-With PHP on your `PATH`, run:
+CI runs the following checks on Ubuntu with PHP CLI, Python 3, and `lftp` available on `PATH`:
 
 ```sh
 npm run test:contact
-python tests/contact_http.py
+python3 tests/contact_http.py
+python3 tests/deploy_cpanel.py
 ```
 
-For a PHP executable elsewhere:
+The [PHP suite](tests/contact.php) exercises input validation, mail handling, and rate limiting. The [HTTP test](tests/contact_http.py) starts a local PHP server with mail delivery disabled. The [deployment test](tests/deploy_cpanel.py) runs the actual upload rules against local directories and checks that unrelated files survive an update. None of these checks requires hosting credentials.
 
-```sh
-python tests/contact_http.py --php /path/to/php
-```
+## Deployment
 
-The HTTP suite launches an isolated local PHP server with `mail()` disabled. These tests do not verify production mail delivery; confirm receipt after deployment.
+The [GitHub Actions workflow](.github/workflows/deploy-cpanel.yml) runs on pushes to `main` and manual runs on that branch. It installs dependencies, runs the three checks above, builds the portfolio, and verifies that `dist/index.html`, `dist/api/contact.php`, and `dist/.htaccess` are present and nonempty.
 
-</details>
+For uploads, configure the repository secrets `FTP_SERVER` (hostname only), `FTP_USERNAME`, and `FTP_PASSWORD`. The FTP login must be able to enter an existing `public_html/` directory. If any secret is missing, the workflow skips the upload after verifying the build.
 
-<details>
-<summary><strong>Optional companion: Morocco Sahara Trekking</strong></summary>
+The [upload rules](scripts/deploy-cpanel.lftp) use explicit FTPS on port 21 with certificate verification. Assets are uploaded before HTML. The transfer excludes `marocsaharatrekking/` and `.well-known/` and preserves remote-only files. Consequently, removing a page from Git does not remove its previously deployed copy. For a manual portfolio update, upload the **contents** of `dist/`, including `.htaccess`, into `public_html/`.
 
-The combined build publishes a separate travel website at `/marocsaharatrekking/`, alongside the portfolio.
+### Trekking companion
 
-It requires the full companion source in `MOROCCO SAHARA TREKKING/`, including `scripts/build-cpanel.cjs` and `scripts/check-cpanel.cjs`. The directory is a Git submodule; initialize it with `git submodule update --init` when you have access to its repository. The standalone portfolio build and automatic deployment do not require it or fetch it.
+The separate Next.js site at `/marocsaharatrekking/` is tracked as a [Git submodule](.gitmodules). The root `npm run build` command also attempts to package that site. Its [packaging script](scripts/build-trekking.mjs) expects `scripts/build-cpanel.cjs` and `scripts/check-cpanel.cjs` inside the submodule. The pinned revision (`943ef47`) contains neither file, so the combined build and `npm run build:trekking` cannot complete from a clean checkout. Use `npm run build:portfolio` for changes to the main site.
 
-Once the companion source is available locally:
+## License
 
-```sh
-npm --prefix "MOROCCO SAHARA TREKKING" ci
-npm run build
-```
-
-The integration sets `CPANEL_BASE_PATH=/marocsaharatrekking`, runs the companion's cPanel build and checks, and copies the export into `dist/marocsaharatrekking/`.
-
-Upload the combined `dist/` contents to `public_html/`. The companion's cPanel contact endpoint uses **PHP 8.2+**; verify its sender configuration and actual email receipt separately. Its original Next.js server email API is not used by the static cPanel deployment.
-
-</details>
-
----
-
-**Let's connect.** Explore my work at [mahmoudi.ma](https://mahmoudi.ma), browse my [GitHub projects](https://github.com/MAHMOUDIFARID), or email [contact@mahmoudi.ma](mailto:contact@mahmoudi.ma).
+The repository does not declare a project license.
