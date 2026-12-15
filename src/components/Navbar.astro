@@ -11,6 +11,9 @@ const navLinks = [
   { name: 'Blog', href: '/blog' },
   { name: 'Contact', href: '/contact' },
 ];
+const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const isLinkActive = (href: string) =>
+  !href.startsWith('/#') && (currentPath === href || currentPath.startsWith(`${href}/`));
 ---
 
 <header class="fixed top-0 left-0 w-full z-50 px-6 py-6 sm:px-12 md:px-16 pointer-events-none transition-all duration-500 ease-out-expo">
@@ -25,14 +28,18 @@ const navLinks = [
     </a>
 
     <div class="hidden lg:flex items-center gap-4 xl:gap-6">
-      {navLinks.map((link) => (
-        <a 
-          href={link.href} 
-          class="site-nav-link whitespace-nowrap text-[13px] xl:text-[14px] font-medium transition-colors outline-none py-1"
-        >
-          {link.name}
-        </a>
-      ))}
+      {navLinks.map((link) => {
+        const active = isLinkActive(link.href);
+        return (
+          <a 
+            href={link.href} 
+            aria-current={active ? 'page' : undefined}
+            class={`site-nav-link whitespace-nowrap text-[13px] xl:text-[14px] font-medium transition-colors outline-none py-1 ${active ? 'is-active' : ''}`}
+          >
+            {link.name}
+          </a>
+        );
+      })}
     </div>
 
     <div class="flex shrink-0 items-center gap-3 xl:gap-4 pr-1">
@@ -90,14 +97,18 @@ const navLinks = [
     </button>
   </div>
   <nav aria-label="Mobile navigation" class="flex flex-col gap-2">
-  {navLinks.map((link) => (
-    <a 
-      href={link.href} 
-      class="site-nav-link text-lg font-medium py-2 transition-colors mobile-link"
-    >
-      {link.name}
-    </a>
-  ))}
+  {navLinks.map((link) => {
+    const active = isLinkActive(link.href);
+    return (
+      <a 
+        href={link.href} 
+        aria-current={active ? 'page' : undefined}
+        class={`site-nav-link text-lg font-medium py-2 transition-colors mobile-link ${active ? 'is-active' : ''}`}
+      >
+        {link.name}
+      </a>
+    );
+  })}
   </nav>
   <div class="site-mobile-menu-divider h-px w-full my-1"></div>
   <a 
@@ -225,8 +236,17 @@ const navLinks = [
   }
 
   .site-nav-link:hover,
-  .site-nav-link:focus-visible {
+  .site-nav-link:focus-visible,
+  .site-nav-link.is-active {
     color: #ffffff;
+  }
+
+  .site-nav-link.is-active {
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    text-decoration-thickness: 1.5px;
+    text-decoration-color: rgba(255, 255, 255, 0.55);
   }
 
   .site-nav-cta {
@@ -293,8 +313,13 @@ const navLinks = [
   }
 
   :global(html.light) .site-nav-link:hover,
-  :global(html.light) .site-nav-link:focus-visible {
+  :global(html.light) .site-nav-link:focus-visible,
+  :global(html.light) .site-nav-link.is-active {
     color: #000000;
+  }
+
+  :global(html.light) .site-nav-link.is-active {
+    text-decoration-color: rgba(0, 0, 0, 0.45);
   }
 
   :global(html.light) .site-nav-cta {

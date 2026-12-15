@@ -419,8 +419,10 @@ export default function ImageToPdfReact() {
 
                 {/* Trash Delete */}
                 <button
+                  type="button"
+                  aria-label={`Remove ${item.name}`}
                   onClick={() => removeImage(item.id)}
-                  className="absolute top-3 right-3 z-10 w-5 h-5 rounded-full bg-rose-500 text-[#ffffff] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer shadow"
+                  className="absolute top-3 right-3 z-10 w-5 h-5 rounded-full bg-rose-500 text-[#ffffff] flex items-center justify-center opacity-100 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity cursor-pointer shadow"
                 >
                   <Trash size={10} />
                 </button>
