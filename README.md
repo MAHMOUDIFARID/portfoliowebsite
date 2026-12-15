@@ -29,7 +29,7 @@ I designed and built this site around a **static-first architecture**: Astro pre
 - **Browser Playground** — Client-side utility tools starting with an in-browser Image-to-PDF converter that processes everything locally with zero uploads.
 - **Markdown Blog + Web Editor** — Typed Astro content collection paired with a `/admin/` publisher UI that commits Markdown posts via the GitHub Contents API (tokens stay strictly in memory).
 - **Hardened PHP Contact API** — Origin verification, strict UTF-8 and header validation, honeypot protection, MIME-encoded subjects, and file-locked IP/email rate limiting.
-- **Automated CI/CD** — GitHub Actions runs PHP unit tests, local HTTP checks, deployment dry-runs, and FTPS sync to my cPanel host on every push to `main`.
+- **Manual / Scripted Deployment** — Static `dist/` build packaged for cPanel `public_html/`, alongside PHP unit tests, local HTTP checks, and FTPS deployment dry-runs.
 
 ---
 
@@ -133,12 +133,9 @@ python3 tests/deploy_cpanel.py
 
 ## Deployment
 
-Every push to `main` triggers [`.github/workflows/deploy-cpanel.yml`](.github/workflows/deploy-cpanel.yml):
-1. Installs dependencies and runs all three test suites.
-2. Runs `npm run build:portfolio` and checks that `dist/index.html`, `dist/api/contact.php`, and `dist/.htaccess` are non-empty.
-3. Syncs `dist/` to `public_html/` over explicit FTPS (port 21) using `FTP_SERVER`, `FTP_USERNAME`, and `FTP_PASSWORD` repository secrets.
+I build the static output with `npm run build:portfolio` and deploy the contents of `dist/` (including `.htaccess`) directly to `public_html/` on cPanel.
 
-For manual deployments, upload the contents of `dist/` (including `.htaccess`) to `public_html/`.
+An FTPS deployment workflow is also kept in [`.github/workflows/deploy-cpanel.yml.disabled`](.github/workflows/deploy-cpanel.yml.disabled) (currently disabled) if I want to re-enable automated uploads via `FTP_SERVER`, `FTP_USERNAME`, and `FTP_PASSWORD` secrets later.
 
 > **Note on `MOROCCO SAHARA TREKKING` submodule:** Use `npm run build:portfolio` for portfolio-only builds; `npm run build` also attempts to build and package the separate Next.js companion site at `/marocsaharatrekking/`.
 
