@@ -8,9 +8,9 @@ const education = [
     id: 0,
     degree: "PhD in Artificial Intelligence",
     date: "Current · First year",
-    location: "",
-    logo: null,
-    logoAlt: "",
+    location: "Faculty of Sciences, Ibn Tofail University - Kenitra",
+    logo: "/logos/FS%20Kenitra%20LOGO.png",
+    logoAlt: "Ibn Tofail University — Faculty of Sciences Kenitra logo",
     description: "First-year doctoral student in Artificial Intelligence, building on a background in Big Data & Cloud Computing.",
     skills: ["Artificial Intelligence", "Research"]
   },
