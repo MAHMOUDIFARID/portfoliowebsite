@@ -1,8 +1,9 @@
 <div align="center">
 
-# FARID MAHMOUDI — Personal Portfolio
+# FARID MAHMOUDI
 
-**Source code for [mahmoudi.ma](https://mahmoudi.ma)** — the personal portfolio, developer playground, and technical blog of **FARID MAHMOUDI** (PhD student in Artificial Intelligence & Software Engineer).
+**Source code for my personal portfolio, developer playground, and technical blog at [mahmoudi.ma](https://mahmoudi.ma).**  
+I'm a first-year PhD student in Artificial Intelligence and a Software Engineer building practical AI tools, web applications, and automated workflows.
 
 [![Live Site](https://img.shields.io/badge/Live-mahmoudi.ma-0A0A0A?style=for-the-badge&logo=vercel&logoColor=white)](https://mahmoudi.ma)
 [![Astro](https://img.shields.io/badge/Astro-6.3-BC52EE?style=for-the-badge&logo=astro&logoColor=white)](https://astro.build)
@@ -10,7 +11,7 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.3-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 
-[Visit Live Portfolio](https://mahmoudi.ma) · [Services](https://mahmoudi.ma/services) · [Playground](https://mahmoudi.ma/playground) · [Contact](https://mahmoudi.ma/contact)
+[Visit Live Site](https://mahmoudi.ma) · [Services](https://mahmoudi.ma/services) · [Playground](https://mahmoudi.ma/playground) · [Contact Me](https://mahmoudi.ma/contact)
 
 </div>
 
@@ -18,17 +19,17 @@
 
 ## Overview
 
-Built with a **static-first architecture**: Astro pre-renders public routes at build time for fast page loads and clean SEO, React powers interactive islands in the browser, and a hardened PHP endpoint handles contact submissions on shared cPanel hosting—requiring **no database or Node.js runtime in production**.
+I designed and built this site around a **static-first architecture**: Astro pre-renders all public pages at build time for speed and SEO, React powers the interactive tools in the browser, and a lightweight PHP endpoint handles my contact form on cPanel—so production runs with **no database or Node.js server**.
 
-### Key Highlights
+### What's Inside
 
-- **Astro + React Islands Architecture** — Static-first sections (`Hero`, `Projects`, `Skills`, `Languages`) paired with interactive React views (`Experience`, `Education`, `Services`, `Playground`, `Contact`).
-- **Light / Dark / System Theme Engine** — Instant theme switching with zero flash-of-unstyled-content and OS preference synchronization.
-- **Automated Image Pipeline** — Pre-build Sharp optimizer generates responsive WebP variants (`public/optimized/`) and maintains `src/data/image-manifest.json`.
-- **Browser Playground** — Client-side utility tools starting with an in-browser Image-to-PDF converter (zero server uploads).
-- **Markdown Blog + Web Publisher** — Typed Astro content collection with an optional `/admin/` UI backed by the GitHub Contents API (token kept in memory only).
-- **Hardened PHP Contact API** — Origin checks, strict UTF-8/header validation, honeypot filtering, MIME-encoded subjects, and file-locked IP/email rate limiting.
-- **Automated CI/CD** — GitHub Actions runs PHP unit tests, local HTTP integration tests, deployment dry-runs, and explicit FTPS sync to cPanel on push to `main`.
+- **Astro + React Islands** — Static sections (`Hero`, `Projects`, `Skills`, `Languages`) combined with interactive React views (`Experience`, `Education`, `Services`, `Playground`, `Contact`).
+- **Light / Dark / System Theme** — Instant theme switching without flash-of-unstyled-content, synced with system preferences.
+- **Image Optimization Pipeline** — A pre-build Sharp script generates responsive WebP variants into `public/optimized/` and keeps `src/data/image-manifest.json` up to date.
+- **Browser Playground** — Client-side utility tools starting with an in-browser Image-to-PDF converter that processes everything locally with zero uploads.
+- **Markdown Blog + Web Editor** — Typed Astro content collection paired with a `/admin/` publisher UI that commits Markdown posts via the GitHub Contents API (tokens stay strictly in memory).
+- **Hardened PHP Contact API** — Origin verification, strict UTF-8 and header validation, honeypot protection, MIME-encoded subjects, and file-locked IP/email rate limiting.
+- **Automated CI/CD** — GitHub Actions runs PHP unit tests, local HTTP checks, deployment dry-runs, and FTPS sync to my cPanel host on every push to `main`.
 
 ---
 
@@ -44,47 +45,47 @@ Built with a **static-first architecture**: Astro pre-renders public routes at b
 
 ---
 
-## Quick Start
+## Running Locally
 
-**Requirements:** Node.js `>= 22.12.0` and npm `>= 9.6.5`. No environment variables or deployment credentials are needed to run locally.
+**Requirements:** Node.js `>= 22.12.0` and npm `>= 9.6.5`. No environment variables or deployment secrets are required locally.
 
 ```sh
 # 1. Install dependencies
 npm ci
 
-# 2. Optimize images & start the Astro dev server
+# 2. Optimize images & start the local dev server
 npm run dev
 ```
 
-To build and preview the same static output deployed by CI:
+To build and preview the same static bundle that CI deploys:
 
 ```sh
 npm run build:portfolio
 npm run preview
 ```
 
-The production output directory is `dist/`.
+The generated site is written to `dist/`.
 
 ---
 
-## Project Structure
+## Repository Structure
 
 | Path | Responsibility |
 | --- | --- |
-| [`src/pages/`](src/pages/) | File-based routes (`/`, `/about`, `/services`, `/playground`, `/blog`, `/contact`, `/admin`, `/privacy`, `/terms`) |
+| [`src/pages/`](src/pages/) | Routes (`/`, `/about`, `/services`, `/playground`, `/blog`, `/contact`, `/admin`, `/privacy`, `/terms`) |
 | [`src/components/`](src/components/) | Astro sections and interactive React islands |
-| [`src/layouts/`](src/layouts/) & [`src/styles/`](src/styles/) | Base HTML document, theme bootstrap, and global Tailwind theme tokens |
-| [`src/content.config.ts`](src/content.config.ts) | Blog collection loader and Zod frontmatter schema |
-| [`public/`](public/) | Static assets, `api/contact.php`, and Apache `.htaccess` |
-| [`scripts/`](scripts/) & [`tests/`](tests/) | Image optimization, FTPS upload rules, and automated tests |
-| [`python_backend/app.py`](python_backend/app.py) | Standalone Flask media service (not deployed by the portfolio workflow) |
+| [`src/layouts/`](src/layouts/) & [`src/styles/`](src/styles/) | Base HTML document, theme initialization, and global Tailwind tokens |
+| [`src/content.config.ts`](src/content.config.ts) | Blog Markdown collection loader and Zod schema |
+| [`public/`](public/) | Static media, `api/contact.php`, and Apache `.htaccess` |
+| [`scripts/`](scripts/) & [`tests/`](tests/) | Image optimizer, FTPS upload rules, and regression checks |
+| [`python_backend/app.py`](python_backend/app.py) | Standalone Flask media service (not deployed in the portfolio CI workflow) |
 
 ---
 
-## Content & Blog
+## Writing & Content Updates
 
-### Adding a Blog Post
-Add a Markdown file under `src/content/blog/<slug>.md`:
+### Blog Posts
+To publish a new post, I add a Markdown file under `src/content/blog/<slug>.md`:
 
 ```markdown
 ---
@@ -97,28 +98,26 @@ tags: ["AI", "AIOps", "Machine Learning"]
 Your content here...
 ```
 
-The next build generates `/blog/<slug>/`. The schema also accepts `updatedDate`, `tags`, and `image`. The `/admin/` route provides a browser-based Markdown publisher using a user-supplied GitHub personal access token (never persisted to storage).
+The build generates `/blog/<slug>/` automatically. The schema also supports `updatedDate`, `tags`, and `image`. I can also publish directly from `/admin/` using a GitHub personal access token (cleared from memory on reload or publish).
 
-### Image Optimization
-Running `npm run dev`, `npm run build:portfolio`, or `npm run optimize:images` invokes [`scripts/optimize-images.mjs`](scripts/optimize-images.mjs), outputting responsive WebP variants into `public/optimized/` and updating [`src/data/image-manifest.json`](src/data/image-manifest.json).
+### Images
+Running `npm run dev`, `npm run build:portfolio`, or `npm run optimize:images` runs [`scripts/optimize-images.mjs`](scripts/optimize-images.mjs), creating responsive WebP files in `public/optimized/` and updating [`src/data/image-manifest.json`](src/data/image-manifest.json).
 
 ---
 
 ## Contact Endpoint (`POST /api/contact.php`)
 
-Accepts `application/json` with required fields `name`, `email`, and `message`, plus optional `subject`.
+Accepts `application/json` with `name`, `email`, `message`, and optional `subject`:
 
-- Validates UTF-8 strings, rejects control characters/header injection, and enforces max field lengths.
-- Verifies `HTTP_ORIGIN` against allowed production domains (`https://mahmoudi.ma`, `https://www.mahmoudi.ma`) when supplied.
-- Applies file-locked per-IP and per-email rate limits in PHP's temp directory (returning HTTP `429` with `Retry-After`).
-
-Hosting requires PHP with a writable temporary directory and a working `mail()` transport.
+- Validates UTF-8 strings, blocks control characters/header injection, and enforces field length limits.
+- Verifies `HTTP_ORIGIN` against `https://mahmoudi.ma` and `https://www.mahmoudi.ma` when present.
+- Applies file-locked per-IP and per-email rate limiting in PHP's temp directory (returning HTTP `429` with `Retry-After`).
 
 ---
 
 ## Testing
 
-All test suites run locally and in CI on Ubuntu without hosting credentials:
+All test suites run locally and in CI without hosting credentials:
 
 ```sh
 npm run test:contact
@@ -134,20 +133,21 @@ python3 tests/deploy_cpanel.py
 
 ## Deployment
 
-Pushes to `main` trigger [`.github/workflows/deploy-cpanel.yml`](.github/workflows/deploy-cpanel.yml):
+Every push to `main` triggers [`.github/workflows/deploy-cpanel.yml`](.github/workflows/deploy-cpanel.yml):
 1. Installs dependencies and runs all three test suites.
-2. Runs `npm run build:portfolio` and verifies `dist/index.html`, `dist/api/contact.php`, and `dist/.htaccess`.
-3. Syncs `dist/` to `public_html/` over explicit FTPS (port 21) when `FTP_SERVER`, `FTP_USERNAME`, and `FTP_PASSWORD` repository secrets are configured.
+2. Runs `npm run build:portfolio` and checks that `dist/index.html`, `dist/api/contact.php`, and `dist/.htaccess` are non-empty.
+3. Syncs `dist/` to `public_html/` over explicit FTPS (port 21) using `FTP_SERVER`, `FTP_USERNAME`, and `FTP_PASSWORD` repository secrets.
 
-For manual updates, upload the contents of `dist/` (including `.htaccess`) into `public_html/`.
+For manual deployments, upload the contents of `dist/` (including `.htaccess`) to `public_html/`.
 
 > **Note on `MOROCCO SAHARA TREKKING` submodule:** Use `npm run build:portfolio` for portfolio-only builds; `npm run build` also attempts to build and package the separate Next.js companion site at `/marocsaharatrekking/`.
 
 ---
 
-## Contact
+## Let's Connect
 
-- **Author:** FARID MAHMOUDI
+If you'd like to collaborate, discuss a project, or just connect:
+
 - **Website:** [mahmoudi.ma](https://mahmoudi.ma)
 - **Email:** [contact@mahmoudi.ma](mailto:contact@mahmoudi.ma)
 - **GitHub:** [@MAHMOUDIFARID](https://github.com/MAHMOUDIFARID)
