@@ -388,9 +388,9 @@ export default function ImageToPdfReact() {
               onChange={(e) => setOutputFilename(e.target.value)}
               placeholder="my_document"
               className="flex-1 bg-brand-gray border border-black/10 dark:border-white/10 rounded-lg px-3 py-1.5 text-xs text-white outline-none"
-              style={{ fontFamily: "'Inconsolata', monospace" }}
+              style={{ fontFamily: "'Cascadia Mono', 'Consolas', monospace" }}
             />
-            <span className="text-xs text-white/60" style={{ fontFamily: "'Inconsolata', monospace" }}>.pdf</span>
+            <span className="text-xs text-white/60" style={{ fontFamily: "'Cascadia Mono', 'Consolas', monospace" }}>.pdf</span>
           </div>
         </div>
       )}
