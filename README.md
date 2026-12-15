@@ -27,7 +27,7 @@ I designed and built this site around a **static-first architecture**: Astro pre
 - **Light / Dark / System Theme** — Instant theme switching without flash-of-unstyled-content, synced with system preferences.
 - **Image Optimization Pipeline** — A pre-build Sharp script generates responsive WebP variants into `public/optimized/` and keeps `src/data/image-manifest.json` up to date.
 - **Browser Playground** — Client-side utility tools starting with an in-browser Image-to-PDF converter that processes everything locally with zero uploads.
-- **Markdown Blog + Web Editor** — Typed Astro content collection paired with a `/admin/` publisher UI that commits Markdown posts via the GitHub Contents API (tokens stay strictly in memory).
+- **Markdown Blog** — Typed Astro content collection for publishing technical articles and field notes directly from Markdown files.
 - **Hardened PHP Contact API** — Origin verification, strict UTF-8 and header validation, honeypot protection, MIME-encoded subjects, and file-locked IP/email rate limiting.
 - **Manual / Scripted Deployment** — Static `dist/` build packaged for cPanel `public_html/`, alongside PHP unit tests, local HTTP checks, and FTPS deployment dry-runs.
 
@@ -72,7 +72,7 @@ The generated site is written to `dist/`.
 
 | Path | Responsibility |
 | --- | --- |
-| [`src/pages/`](src/pages/) | Routes (`/`, `/about`, `/services`, `/playground`, `/blog`, `/contact`, `/admin`, `/privacy`, `/terms`) |
+| [`src/pages/`](src/pages/) | Routes (`/`, `/about`, `/services`, `/playground`, `/blog`, `/contact`, `/privacy`, `/terms`) |
 | [`src/components/`](src/components/) | Astro sections and interactive React islands |
 | [`src/layouts/`](src/layouts/) & [`src/styles/`](src/styles/) | Base HTML document, theme initialization, and global Tailwind tokens |
 | [`src/content.config.ts`](src/content.config.ts) | Blog Markdown collection loader and Zod schema |
@@ -98,7 +98,7 @@ tags: ["AI", "AIOps", "Machine Learning"]
 Your content here...
 ```
 
-The build generates `/blog/<slug>/` automatically. The schema also supports `updatedDate`, `tags`, and `image`. I can also publish directly from `/admin/` using a GitHub personal access token (cleared from memory on reload or publish).
+The build generates `/blog/<slug>/` automatically. The schema also supports `updatedDate`, `tags`, and `image`.
 
 ### Images
 Running `npm run dev`, `npm run build:portfolio`, or `npm run optimize:images` runs [`scripts/optimize-images.mjs`](scripts/optimize-images.mjs), creating responsive WebP files in `public/optimized/` and updating [`src/data/image-manifest.json`](src/data/image-manifest.json).

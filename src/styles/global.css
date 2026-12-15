@@ -6,14 +6,6 @@
 /* Follow the theme selected on the document, including manual overrides. */
 @custom-variant dark (&:where(html:not(.light), html:not(.light) *));
 
-@font-face {
-  font-family: 'Statix';
-  src: url('/fonts/Statix.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-
 :root {
   /* Default: Dark Mode */
   color-scheme: dark;
@@ -57,7 +49,6 @@ html.light {
   --font-reenie: 'Reenie Beanie', cursive;
   --font-handwriting: 'Caveat Brush', cursive;
   --font-kalam: 'Kalam', cursive;
-  --font-statix: 'Statix', sans-serif;
   
   --color-white: rgb(var(--color-white-base));
   --color-black: rgb(var(--color-black-base));
