@@ -16,7 +16,14 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 ---
 
-<Layout title={`${post.data.title} | FARID MAHMOUDI`}>
+<Layout
+	title={`${post.data.title} | FARID MAHMOUDI`}
+	description={post.data.description}
+	image={post.data.image}
+	ogType="article"
+	publishedTime={post.data.pubDate.toISOString()}
+	modifiedTime={(post.data.updatedDate ?? post.data.pubDate).toISOString()}
+>
 	<main>
 		<Navbar />
 

@@ -6,9 +6,96 @@ interface Props {
 	description?: string;
 	robots?: string;
 	canonical?: string;
+	image?: string;
+	ogType?: 'website' | 'article';
+	publishedTime?: string;
+	modifiedTime?: string;
 }
 
-const { title, description = "Farid Mahmoudi, first-year PhD student in Artificial Intelligence, building practical AI tools, web applications and automated workflows.", robots, canonical } = Astro.props;
+const {
+	title,
+	description = "FARID MAHMOUDI, first-year PhD student in Artificial Intelligence, building practical AI tools, web applications, and automated workflows.",
+	robots,
+	canonical,
+	image = '/og-image.png',
+	ogType = 'website',
+	publishedTime,
+	modifiedTime,
+} = Astro.props;
+
+const siteBase = (Astro.site?.toString() || 'https://mahmoudi.ma').replace(/\/+$/, '');
+const pathname = Astro.url.pathname === '/' ? '/' : Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const canonicalUrl = canonical || `${siteBase}${pathname}`;
+const ogImageUrl = image.startsWith('http') ? image : `${siteBase}${image.startsWith('/') ? image : `/${image}`}`;
+
+const jsonLdGraph: Record<string, unknown>[] = [
+	{
+		'@type': 'Person',
+		'@id': `${siteBase}/#person`,
+		name: 'FARID MAHMOUDI',
+		url: `${siteBase}/`,
+		image: `${siteBase}/FARID%20MAHMOUDI.jpg`,
+		jobTitle: 'PhD Student in Artificial Intelligence & Software Engineer',
+		email: 'mailto:contact@mahmoudi.ma',
+		affiliation: {
+			'@type': 'CollegeOrUniversity',
+			name: 'Faculty of Sciences, Ibn Tofail University - Kenitra',
+		},
+		alumniOf: [
+			{
+				'@type': 'CollegeOrUniversity',
+				name: 'Ibn Tofail University',
+			},
+			{
+				'@type': 'CollegeOrUniversity',
+				name: 'Ibn Zohr University',
+			},
+		],
+		sameAs: [
+			'https://github.com/MAHMOUDIFARID',
+			'https://www.linkedin.com/in/faridmahmoudi/',
+		],
+		knowsAbout: [
+			'Artificial Intelligence',
+			'Machine Learning',
+			'Big Data',
+			'Cloud Computing',
+			'AIOps',
+			'Full-Stack Web Development',
+			'Workflow Automation',
+		],
+	},
+	{
+		'@type': 'WebSite',
+		'@id': `${siteBase}/#website`,
+		name: 'FARID MAHMOUDI',
+		url: `${siteBase}/`,
+		description,
+		publisher: {
+			'@id': `${siteBase}/#person`,
+		},
+	},
+];
+
+if (ogType === 'article') {
+	jsonLdGraph.push({
+		'@type': 'BlogPosting',
+		headline: title,
+		description,
+		image: ogImageUrl,
+		url: canonicalUrl,
+		...(publishedTime ? { datePublished: publishedTime } : {}),
+		...(modifiedTime ? { dateModified: modifiedTime } : {}),
+		author: {
+			'@id': `${siteBase}/#person`,
+		},
+	});
+}
+
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@graph': jsonLdGraph,
+};
 ---
 
 <!doctype html>
@@ -22,8 +109,33 @@ const { title, description = "Farid Mahmoudi, first-year PhD student in Artifici
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
 		<meta name="description" content={description} />
+		<meta name="author" content="FARID MAHMOUDI" />
 		{robots && <meta name="robots" content={robots} />}
-		{canonical && <link rel="canonical" href={canonical} />}
+		<link rel="canonical" href={canonicalUrl} />
+
+		{/* Open Graph */}
+		<meta property="og:type" content={ogType} />
+		<meta property="og:site_name" content="FARID MAHMOUDI" />
+		<meta property="og:locale" content="en_US" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonicalUrl} />
+		<meta property="og:image" content={ogImageUrl} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="FARID MAHMOUDI — PhD Student in Artificial Intelligence & Software Engineer" />
+		{ogType === 'article' && publishedTime && <meta property="article:published_time" content={publishedTime} />}
+		{ogType === 'article' && modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
+
+		{/* Twitter Card */}
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImageUrl} />
+		<meta name="twitter:image:alt" content="FARID MAHMOUDI — PhD Student in Artificial Intelligence & Software Engineer" />
+
+		{/* Structured Data (JSON-LD) */}
+		<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 		<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Google+Sans+Code:wght@400;500;600&family=Cascadia+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;500;600&family=Playpen+Sans+Arabic:wght@400;500;600&family=Reenie+Beanie&display=swap" rel="stylesheet">
