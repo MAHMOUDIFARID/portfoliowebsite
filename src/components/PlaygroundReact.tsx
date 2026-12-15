@@ -175,7 +175,7 @@ function PlaygroundCard({ tool, onLaunch }: PlaygroundCardProps) {
           onLaunch();
         }
       }}
-      className={`group bg-white dark:bg-[#18181c] rounded-[32px] p-4 sm:p-5 flex flex-col justify-between shadow-lg hover:shadow-2xl transition-all duration-300 border border-black/5 dark:border-white/10 ${
+      className={`group bg-[#ffffff] dark:bg-[#18181c] rounded-[32px] p-4 sm:p-5 flex flex-col justify-between shadow-lg hover:shadow-2xl transition-all duration-300 border border-neutral-200 dark:border-white/10 ${
         isActive 
           ? 'cursor-pointer hover:-translate-y-1 active:scale-[0.98]' 
           : 'opacity-70 cursor-not-allowed select-none'

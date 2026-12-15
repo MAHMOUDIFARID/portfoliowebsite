@@ -103,8 +103,8 @@ const experiences: ExperienceItem[] = [
 ];
 
 export default function ExperienceReact() {
-  // Keep the most recent role open by default so the section stays compact on load.
-  const [openIds, setOpenIds] = useState<number[]>([1]);
+  // Keep all experience entries collapsed by default so the section stays compact on load.
+  const [openIds, setOpenIds] = useState<number[]>([]);
 
   const allOpen = openIds.length === experiences.length;
 

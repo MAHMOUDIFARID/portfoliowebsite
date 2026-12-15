@@ -50,8 +50,8 @@ const education: EducationItem[] = [
 ];
 
 export default function EducationReact() {
-  // Keep the current PhD entry open by default so the section stays compact on load.
-  const [openIds, setOpenIds] = useState<number[]>([0]);
+  // Keep all education entries collapsed by default so the section stays compact on load.
+  const [openIds, setOpenIds] = useState<number[]>([]);
 
   const allOpen = openIds.length === education.length;
 

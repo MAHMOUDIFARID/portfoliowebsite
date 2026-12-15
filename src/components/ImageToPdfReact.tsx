@@ -302,7 +302,7 @@ export default function ImageToPdfReact() {
           <button
             onClick={generatePdf}
             disabled={isGenerating || images.length === 0}
-            className="bg-white text-black font-bold text-xs sm:text-sm px-6 py-2.5 sm:py-3 rounded-xl hover:opacity-90 active:scale-95 transition-all cursor-pointer shadow-md disabled:opacity-40 disabled:cursor-not-allowed shrink-0 flex items-center gap-2"
+            className="bg-white text-brand-black font-bold text-xs sm:text-sm px-6 py-2.5 sm:py-3 rounded-xl hover:opacity-90 active:scale-95 transition-all cursor-pointer shadow-md disabled:opacity-40 disabled:cursor-not-allowed shrink-0 flex items-center gap-2"
           >
             {isGenerating ? (
               <>
@@ -413,14 +413,14 @@ export default function ImageToPdfReact() {
                 className="group relative bg-brand-charcoal border border-black/10 dark:border-white/10 rounded-xl p-2 flex flex-col justify-between shadow-sm hover:shadow-md transition-all text-white"
               >
                 {/* Page Badge */}
-                <div className="absolute top-3 left-3 z-10 w-5 h-5 rounded-full bg-white text-black text-[10px] font-bold flex items-center justify-center">
+                <div className="absolute top-3 left-3 z-10 w-5 h-5 rounded-full bg-white text-brand-black text-[10px] font-bold flex items-center justify-center">
                   {idx + 1}
                 </div>
 
                 {/* Trash Delete */}
                 <button
                   onClick={() => removeImage(item.id)}
-                  className="absolute top-3 right-3 z-10 w-5 h-5 rounded-full bg-rose-500 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer shadow"
+                  className="absolute top-3 right-3 z-10 w-5 h-5 rounded-full bg-rose-500 text-[#ffffff] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer shadow"
                 >
                   <Trash size={10} />
                 </button>

@@ -194,8 +194,8 @@ export default function ServicesReact() {
                       {/* Deliverables List */}
                       <ul className="space-y-2.5 mb-8">
                         {service.deliverables.map((item) => (
-                          <li key={item} className="flex items-center gap-2.5 text-xs sm:text-sm text-neutral-300 font-normal">
-                            <CheckCircle size={16} className="text-emerald-400 shrink-0" weight="fill" />
+                          <li key={item} className="flex items-center gap-2.5 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 font-normal">
+                            <CheckCircle size={16} className="text-emerald-600 dark:text-emerald-400 shrink-0" weight="fill" />
                             <span>{item}</span>
                           </li>
                         ))}
@@ -207,7 +207,7 @@ export default function ServicesReact() {
                         className="group/btn w-full py-3.5 px-6 rounded-2xl bg-neutral-900 dark:bg-white/[0.05] border border-neutral-800 dark:border-white/10 hover:bg-neutral-800 dark:hover:bg-white/10 font-medium text-sm transition-all duration-300 flex items-center justify-between"
                       >
                         <span className="text-[#ffffff]">Discuss Service</span>
-                        <div className="w-7 h-7 rounded-full bg-neutral-800 dark:bg-white/10 text-[#fff] flex items-center justify-center group-hover/btn:bg-white group-hover/btn:text-brand-black transition-all">
+                        <div className="w-7 h-7 rounded-full bg-neutral-800 dark:bg-white/10 text-[#ffffff] flex items-center justify-center group-hover/btn:bg-[#ffffff] group-hover/btn:text-[#0A0A0A] transition-all">
                           <ArrowRight size={14} weight="bold" />
                         </div>
                       </a>
@@ -270,10 +270,9 @@ export default function ServicesReact() {
 
           <a
             href="/contact"
-            className="group shrink-0 font-semibold text-xs sm:text-sm px-7 py-3.5 rounded-full transition-all cursor-pointer flex items-center gap-2 shadow-md hover:opacity-90"
-            style={{ backgroundColor: '#0A0A0A', color: '#FFFFFF' }}
+            className="group shrink-0 bg-white text-brand-black font-semibold text-xs sm:text-sm px-7 py-3.5 rounded-full transition-all duration-300 cursor-pointer flex items-center gap-2 shadow-md hover:scale-[1.02] hover:opacity-90 active:scale-[0.98]"
           >
-            <span style={{ color: '#FFFFFF' }}>Let's talk</span>
+            <span>Let's talk</span>
             <span className="text-base group-hover:scale-110 transition-transform">💬</span>
           </a>
         </div>
