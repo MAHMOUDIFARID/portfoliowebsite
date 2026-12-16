@@ -70,10 +70,10 @@ export default function ContactReact() {
 
       <div className="w-full max-w-3xl mx-auto px-6 relative z-10 flex flex-col items-center">
         <div className="text-center mb-16 w-full">
-          <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-white mb-6">
+          <h1 className="text-5xl md:text-6xl lg:text-7xl font-semibold tracking-[-0.025em] text-white mb-6">
             Let's have a chat <span aria-hidden="true">👋</span>
           </h1>
-          <p className="text-base md:text-lg text-white/50 max-w-lg mx-auto leading-relaxed font-medium">
+          <p className="text-[17px] md:text-[18px] text-white/60 max-w-lg mx-auto leading-[1.5] tracking-[-0.011em] font-normal">
             Send a project note or contact me directly by{' '}
             <a
               href={`mailto:${CONTACT_EMAIL}`}

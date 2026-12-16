@@ -1,57 +1,22 @@
 ---
-import { existsSync } from 'node:fs';
-import { resolve } from 'node:path';
-
-const hasResume = existsSync(resolve('public/resume.pdf'));
 ---
 <section id="profile" class="relative w-full flex flex-col items-center justify-center text-center px-6 pt-32 pb-20 sm:pt-40 sm:pb-28 md:pt-44 md:pb-32 overflow-hidden">
   
   <div class="relative z-10 w-full max-w-4xl mx-auto flex flex-col items-center text-center">
     
-    {/* Hero Heading matching reference image */}
-    <h1 class="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-neutral-900 dark:text-white leading-[1.15] mb-8 font-sans">
+    {/* Hero Heading */}
+    <h1 class="text-4xl sm:text-6xl md:text-7xl font-semibold tracking-[-0.025em] text-[#111111] dark:text-white leading-[1.12] mb-7">
       Hey, I'm Farid 👋<br />
-      I engineer web applications, automated workflows, & AI solutions that feel <span class="text-neutral-500 dark:text-neutral-400">simple.</span>
+      I build web apps, automated workflows, and AI tools that feel <span class="text-neutral-500 dark:text-neutral-400">simple.</span>
     </h1>
 
     {/* Hero Subtitle */}
-    <p class="text-sm sm:text-base md:text-lg text-neutral-600 dark:text-neutral-400 max-w-3xl leading-relaxed font-normal">
-      I'm a first-year PhD student in Artificial Intelligence with a background in Big Data &amp; Cloud Computing. I build practical AI tools, web applications, and automated workflows.
+    <p class="text-[17px] sm:text-[18px] leading-[1.5] tracking-[-0.011em] font-normal text-[#111111]/80 dark:text-neutral-300 max-w-2xl">
+      PhD student in Artificial Intelligence with a background in Big Data and Cloud Computing.
     </p>
 
-    {/* Primary Call-To-Action Buttons */}
-    <div class="pt-9 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3.5 w-full sm:w-auto">
-      <a
-        href="/#work"
-        class="inline-flex w-full sm:w-auto min-h-12 items-center justify-center gap-2 rounded-full bg-white px-7 py-3 text-sm font-semibold text-brand-black shadow-lg transition-all duration-300 hover:scale-[1.02] hover:opacity-90 active:scale-[0.98]"
-      >
-        <span>View Projects</span>
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true">
-          <path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"></path>
-        </svg>
-      </a>
-
-      <a
-        href="/contact"
-        class="inline-flex w-full sm:w-auto min-h-12 items-center justify-center rounded-full border border-white/20 px-7 py-3 text-sm font-medium text-white transition-all duration-300 hover:bg-white/5 hover:border-white/35"
-      >
-        Let's Talk
-      </a>
-
-      <a
-        href={hasResume ? '/resume.pdf' : 'mailto:contact@mahmoudi.ma?subject=CV%20request'}
-        download={hasResume ? 'Farid-Mahmoudi-CV.pdf' : undefined}
-        class="inline-flex w-full sm:w-auto min-h-12 items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-6 py-3 text-sm font-medium text-white/85 transition-all duration-300 hover:bg-white/[0.08] hover:text-white"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true">
-          <path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"></path>
-        </svg>
-        <span>{hasResume ? 'Download CV' : 'Request CV'}</span>
-      </a>
-    </div>
-
     {/* Personal background */}
-    <div class="pt-6">
+    <div class="pt-8">
       <a 
         href="/about"
         class="inline-flex items-center gap-2 text-xs sm:text-sm text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white underline underline-offset-4 decoration-neutral-400 hover:decoration-neutral-900 dark:hover:decoration-white transition-colors"

@@ -1,0 +1,162 @@
+---
+interface EducationItem {
+  id: number;
+  degree: string;
+  date: string;
+  location: string;
+  logo: string | null;
+  logoAlt: string;
+  description: string;
+  skills: string[];
+}
+
+const education: EducationItem[] = [
+  {
+    id: 0,
+    degree: "PhD in Artificial Intelligence",
+    date: "Current · First year",
+    location: "Faculty of Sciences, Ibn Tofail University - Kenitra",
+    logo: "/logos/FS%20Kenitra%20LOGO.png",
+    logoAlt: "Ibn Tofail University — Faculty of Sciences Kenitra logo",
+    description: "First-year doctoral student in Artificial Intelligence, building on a background in Big Data & Cloud Computing.",
+    skills: ["Artificial Intelligence", "Research"]
+  },
+  {
+    id: 1,
+    degree: "Master's in Big Data & Cloud Computing",
+    date: "2022 - 2024",
+    location: "Kenitra",
+    logo: "/logos/FS%20Kenitra%20LOGO.png",
+    logoAlt: "Faculty of Sciences Kenitra logo",
+    description: "Coursework and projects in distributed systems, data pipelines, cloud infrastructure (AWS/Azure), and machine learning.",
+    skills: ["Data Engineering", "Cloud Architecture", "Machine Learning", "Distributed Systems", "Python", "SQL"]
+  },
+  {
+    id: 2,
+    degree: "Bachelor's in Computer Science",
+    date: "2019 - 2022",
+    location: "Ouarzazate",
+    logo: "/logos/Ibn%20Zohr%20LOGO.jpg",
+    logoAlt: "Ibn Zohr University logo",
+    description: "Core foundation in software engineering, algorithms, database management, and web development.",
+    skills: ["Algorithms", "Data Structures", "Software Engineering", "Web Development", "Java", "C++"]
+  }
+];
+---
+
+<section id="education" class="bg-transparent py-20 md:py-28" data-accordion-section>
+  <div class="section-container">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+
+      <div class="lg:col-span-4 lg:sticky lg:top-32">
+        <h2 class="text-4xl md:text-6xl font-semibold tracking-[-0.025em] text-white mb-6 leading-[1.1]">
+          Education <br /> Journey
+        </h2>
+        <p class="text-[17px] leading-[1.5] tracking-[-0.011em] text-white/60 font-normal mb-6">
+          My degrees in computer science, big data, cloud computing, and now artificial intelligence.
+        </p>
+        <button
+          type="button"
+          data-accordion-toggle-all
+          class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-4 py-2 text-xs font-medium text-white/70 transition-colors hover:border-white/30 hover:bg-white/[0.08] hover:text-white cursor-pointer"
+        >
+          Expand all
+        </button>
+      </div>
+
+      <div class="lg:col-span-8 space-y-4">
+        {education.map((edu) => {
+          const panelId = `edu-panel-${edu.id}`;
+          return (
+            <div
+              data-accordion-item
+              class="bg-white/5 backdrop-blur-xl rounded-3xl border border-white/10 shadow-sm transition-all duration-300 hover:border-white/20 overflow-hidden"
+            >
+              <button
+                type="button"
+                data-accordion-trigger
+                aria-expanded="false"
+                aria-controls={panelId}
+                class="w-full text-left p-5 md:p-6 flex items-start justify-between gap-4 cursor-pointer group"
+              >
+                <div class="flex items-start gap-4 min-w-0">
+                  <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center shrink-0 overflow-hidden border border-white/5 shadow-inner mt-0.5">
+                    {edu.logo ? (
+                      <img
+                        src={edu.logo}
+                        alt={edu.logoAlt}
+                        loading="lazy"
+                        decoding="async"
+                        class="w-full h-full rounded-full object-cover scale-110"
+                      />
+                    ) : (
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 256 256" class="text-white/70" aria-hidden="true">
+                        <path d="M251.76,88.94l-120-64a8,8,0,0,0-7.52,0l-120,64a8,8,0,0,0,0,14.12L32,117.87v48.42a15.91,15.91,0,0,0,4.06,10.65C49.16,191.53,78.51,216,128,216a130,130,0,0,0,48-8.76V240a8,8,0,0,0,16,0V199.51a115.63,115.63,0,0,0,27.94-22.57A15.91,15.91,0,0,0,224,166.29V117.87l27.76-14.81a8,8,0,0,0,0-14.12Z" />
+                      </svg>
+                    )}
+                  </div>
+
+                  <div class="min-w-0">
+                    <h3 class="text-lg md:text-xl font-semibold text-white tracking-tight">
+                      {edu.degree}
+                    </h3>
+                    {edu.location && (
+                      <p class="text-sm md:text-base text-white/75 font-medium mt-0.5">
+                        {edu.location}
+                      </p>
+                    )}
+
+                    <div class="flex flex-wrap items-center gap-x-5 gap-y-1.5 mt-2.5 text-[11px] font-medium text-white/40 uppercase tracking-wider">
+                      <span class="inline-flex items-center gap-1.5">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true">
+                          <path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z" />
+                        </svg>
+                        <span>{edu.date}</span>
+                      </span>
+                    </div>
+
+                    <p data-accordion-summary class="text-xs md:text-sm text-white/55 mt-3 leading-relaxed line-clamp-1">
+                      {edu.description}
+                    </p>
+                  </div>
+                </div>
+
+                <span
+                  data-accordion-chevron
+                  class="w-9 h-9 rounded-full border border-white/10 bg-white/[0.03] flex items-center justify-center shrink-0 text-white/60 group-hover:text-white group-hover:border-white/25 transition-all duration-300 mt-0.5"
+                  aria-hidden="true"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 256 256">
+                    <path d="M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z" />
+                  </svg>
+                </span>
+              </button>
+
+              <div
+                id={panelId}
+                data-accordion-panel
+                class="grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-300 ease-out"
+              >
+                <div class="overflow-hidden">
+                  <div class="px-5 pb-5 md:px-6 md:pb-6 pt-4 border-t border-white/10">
+                    <p class="text-white/55 text-sm md:text-base leading-relaxed mb-5 font-medium">
+                      {edu.description}
+                    </p>
+
+                    <div class="flex flex-wrap gap-1.5">
+                      {edu.skills.map((skill) => (
+                        <span class="bg-white/5 border border-white/5 text-white/55 px-3 py-1 rounded-full text-xs font-medium transition-colors hover:bg-white/10 hover:text-white">
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </div>
+</section>

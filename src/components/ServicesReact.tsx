@@ -32,14 +32,14 @@ export default function ServicesReact() {
       id: 'fullstack',
       num: '01',
       title: 'Full-Stack Web Development',
-      tagline: 'Custom Web Apps, Portals & High-Converting Websites',
-      description: 'Architecting and building fast, responsive, and scalable web applications from scratch tailored to your business needs.',
+      tagline: 'Custom web apps, portals, and business websites',
+      description: 'I design and build fast, responsive web applications matched to how your business actually works.',
       icon: Code,
       deliverables: [
         'Custom Web Applications',
         'E-Commerce & Portals',
         'Responsive Mobile UI',
-        'Ultra-Fast Page Load Speeds',
+        'Fast Page Load Speeds',
         'Secure Admin Dashboards'
       ],
       techStack: [],
@@ -50,7 +50,7 @@ export default function ServicesReact() {
       num: '02',
       title: 'Workflow & Process Automation',
       tagline: 'Eliminating manual tasks and connecting your software tools',
-      description: 'Automating repetitive business operations, connecting app ecosystems, and syncing data seamlessly across your software tools.',
+      description: 'I automate repetitive tasks, connect your existing tools, and keep data in sync across apps.',
       icon: Lightning,
       deliverables: [
         'Automated Data Pipelines',
@@ -66,8 +66,8 @@ export default function ServicesReact() {
       id: 'ai-integration',
       num: '03',
       title: 'AI Integrations & Agents',
-      tagline: 'Empowering your platform with artificial intelligence',
-      description: 'Integrating custom AI chatbots, automated document processing, and intelligent AI agents directly into your web applications.',
+      tagline: 'Adding practical AI features to your product',
+      description: 'I integrate custom AI assistants, document processing, and LLM workflows directly into your web app.',
       icon: Cpu,
       deliverables: [
         'Custom AI Chatbots & RAG',
@@ -86,7 +86,7 @@ export default function ServicesReact() {
       step: '01',
       phase: 'PHASE 01',
       title: 'Discovery & Scope',
-      desc: 'Analyzing your business goals, target audience, technical requirements, and defining a clear project roadmap.',
+      desc: 'We review your goals, technical requirements, and scope to map out a clear plan.',
       icon: Compass,
       accent: 'from-blue-500 to-indigo-600',
       badgeBg: 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20'
@@ -95,7 +95,7 @@ export default function ServicesReact() {
       step: '02',
       phase: 'PHASE 02',
       title: 'Architecture & Design',
-      desc: 'Crafting responsive UI layouts, planning database schemas, and selecting the optimal technology stack.',
+      desc: 'I design the responsive UI, plan the database schema, and pick the right stack for the job.',
       icon: PencilRuler,
       accent: 'from-purple-500 to-indigo-600',
       badgeBg: 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20'
@@ -104,7 +104,7 @@ export default function ServicesReact() {
       step: '03',
       phase: 'PHASE 03',
       title: 'Agile Development',
-      desc: 'Writing clean, typed, modular code with frequent milestone previews and continuous feedback integration.',
+      desc: 'I write clean, typed code and share regular previews so you can give feedback along the way.',
       icon: TerminalWindow,
       accent: 'from-emerald-500 to-teal-600',
       badgeBg: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20'
@@ -113,7 +113,7 @@ export default function ServicesReact() {
       step: '04',
       phase: 'PHASE 04',
       title: 'Optimization & Testing',
-      desc: 'Running rigorous performance audits, cross-browser compatibility tests, and security checks.',
+      desc: 'I run performance checks, cross-browser tests, and basic security checks before release.',
       icon: ShieldCheck,
       accent: 'from-amber-500 to-orange-600',
       badgeBg: 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20'
@@ -122,7 +122,7 @@ export default function ServicesReact() {
       step: '05',
       phase: 'PHASE 05',
       title: 'Launch & Support',
-      desc: 'Zero-downtime production deployment, documentation handover, and ongoing technical support.',
+      desc: 'Clean production deployment, clear handover docs, and follow-up support if you need it.',
       icon: Rocket,
       accent: 'from-rose-500 to-pink-600',
       badgeBg: 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20'
@@ -136,19 +136,19 @@ export default function ServicesReact() {
         {/* Hero Header */}
         <div className="text-center max-w-3xl mx-auto mb-20">
 
-          <h1 className="text-4xl sm:text-6xl font-semibold tracking-tight text-neutral-900 dark:text-white mb-6">
+          <h1 className="text-4xl sm:text-6xl font-semibold tracking-[-0.025em] text-[#111111] dark:text-white mb-6">
             Services
           </h1>
 
-          <p className="text-base sm:text-lg text-neutral-600 dark:text-white/70 font-light leading-relaxed">
-            I engineer high-performance web applications, automated workflows, and AI solutions, taking your ideas seamlessly from concept to production deployment.
+          <p className="text-[17px] sm:text-[18px] leading-[1.5] tracking-[-0.011em] text-[#111111]/80 dark:text-white/75 font-normal">
+            I build fast web apps, automated workflows, and practical AI integrations, handling architecture, code, and deployment.
           </p>
         </div>
 
         {/* Services List Section */}
         <div id="services-list" className="mb-24">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <h2 className="text-3xl sm:text-4xl font-bold text-neutral-900 dark:text-white tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-semibold text-[#111111] dark:text-white tracking-[-0.025em]">
               What I Provide
             </h2>
           </div>
@@ -222,10 +222,10 @@ export default function ServicesReact() {
         {/* Development Process Steps - Exact Minimalist Line & Number Design */}
         <div className="mb-28">
           <div className="text-center max-w-2xl mx-auto mb-14">
-            <h2 className="text-3xl sm:text-4xl font-bold text-neutral-900 dark:text-white tracking-tight mb-2">
+            <h2 className="text-3xl sm:text-4xl font-semibold text-[#111111] dark:text-white tracking-[-0.025em] mb-2">
               How We Build Together
             </h2>
-            <p className="text-sm text-neutral-600 dark:text-neutral-400 font-normal">
+            <p className="text-[16px] leading-[1.5] tracking-[-0.011em] text-neutral-600 dark:text-neutral-400 font-normal">
               A simple 5-step engineering process focused on clarity and code quality.
             </p>
           </div>
@@ -235,7 +235,7 @@ export default function ServicesReact() {
               <div key={idx} className="flex flex-col gap-4">
                 {/* Number & Horizontal Line Connector */}
                 <div className="flex items-center gap-4">
-                  <span className="text-4xl sm:text-5xl font-black text-neutral-900 dark:text-white leading-none font-sans">
+                  <span className="text-4xl sm:text-5xl font-semibold tracking-[-0.025em] text-[#111111] dark:text-white leading-none">
                     {idx + 1}
                   </span>
                   {idx < processSteps.length - 1 && (
@@ -264,7 +264,7 @@ export default function ServicesReact() {
               Have a project in mind?
             </h2>
             <p className="text-sm text-neutral-600 dark:text-white/70 font-light leading-relaxed">
-              Whether you need a custom full-stack web application, automated business workflows, or smart AI integrations, let's build something extraordinary together.
+              If you need a web app, workflow automation, or an AI feature built properly, send me a message and let's talk.
             </p>
           </div>
 

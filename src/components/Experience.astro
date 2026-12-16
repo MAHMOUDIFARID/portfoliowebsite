@@ -1,0 +1,285 @@
+---
+interface ExperienceItem {
+  id: number;
+  title: string;
+  company: string;
+  type: string;
+  date: string;
+  duration: string;
+  location: string;
+  workMode: string;
+  summary: string;
+  description: string[];
+  skills: string[];
+  logo: string;
+  logoAlt: string;
+}
+
+const experiences: ExperienceItem[] = [
+  {
+    id: 1,
+    title: "Machine Learning Engineer Intern (AIOps)",
+    company: "Intra Infrastructures Services",
+    type: "Internship",
+    date: "Jan 2026 - Jun 2026",
+    duration: "6 months",
+    location: "Casablanca, Morocco",
+    workMode: "On-site",
+    summary: "Built an ML root cause analysis and log anomaly detection system (60% lower MTTR).",
+    description: [
+      "Built an automated Root Cause Analysis (RCA) machine learning system that cut microservice incident resolution time (MTTR) by 60%.",
+      "Parsed millions of unstructured server logs in real time with Drain3 to extract features for anomaly detection models.",
+      "Deployed an Isolation Forest model to spot and trace system failures across distributed microservices for faster incident response."
+    ],
+    skills: ["Machine Learning", "AIOps", "Anomaly Detection", "Log Analysis", "Drain3", "Isolation Forest", "Root Cause Analysis"],
+    logo: "",
+    logoAlt: "Intra Infrastructures Services logo"
+  },
+  {
+    id: 2,
+    title: "Full Stack Developer Intern",
+    company: "Marocdesmerveilles",
+    type: "Internship",
+    date: "Jun 2025 - Oct 2025",
+    duration: "5 months",
+    location: "Kelaat Mgouna, Morocco",
+    workMode: "Remote",
+    summary: "Redesigned the UI, fixed site bugs, and organized the tourism database (Drupal/PHP).",
+    description: [
+      "Maintained and sped up marocdesmerveilles.com alongside full-time studies.",
+      "Redesigned the UI, fixed functional bugs, and simplified site navigation.",
+      "Organized the tourism content database to make pages easier to find and update."
+    ],
+    skills: ["Full Stack Development", "Web Optimization", "UI/UX", "Database Management", "Drupal", "PHP"],
+    logo: "/logos/Marocdesmerveilles.png",
+    logoAlt: "Marocdesmerveilles logo"
+  },
+  {
+    id: 3,
+    title: "No-Code Developer",
+    company: "Voilà.partners",
+    type: "Internship",
+    date: "Sep 2024 - Dec 2024",
+    duration: "4 months",
+    location: "Brussels, Belgium",
+    workMode: "Remote",
+    summary: "Built a custom Airtable CRM and Make automations (70% faster workflows).",
+    description: [
+      "Built a custom low-code CRM to track elected officials, mandates, and stakeholder contacts.",
+      "Set up an Airtable database with shared team views for daily tracking and coordination.",
+      "Automated routine workflows with Make (Integromat) and Airtable Automations, cutting manual data entry and speeding up operations by 70%."
+    ],
+    skills: ["Low-Code/No-Code", "CRM Systems", "Airtable", "Make (Integromat)", "Workflow Automation", "Process Optimization"],
+    logo: "/logos/voila-partners.png",
+    logoAlt: "Voilà.partners logo"
+  },
+  {
+    id: 4,
+    title: "Full Stack Developer Intern",
+    company: "Norsys Afrique",
+    type: "Internship",
+    date: "Nov 2023 - Dec 2023",
+    duration: "2 months",
+    location: "Marrakech, Morocco",
+    workMode: "Hybrid",
+    summary: "Built healthcare web platform & MySQL records system for diabetic children (Drupal/PHP).",
+    description: [
+      "Built a web platform in Drupal and PHP for the Abbed Association to manage care records for diabetic children and handle admin tasks.",
+      "Built a MySQL database to store beneficiaries' medical records securely and make them quick for staff to look up.",
+      "Created custom Drupal modules and a responsive interface around the association's daily workflow to save volunteers time."
+    ],
+    skills: ["Full Stack Development", "Drupal", "PHP", "MySQL", "Database Architecture", "Responsive Design"],
+    logo: "/logos/norsys-afrique.png",
+    logoAlt: "Norsys Afrique logo"
+  }
+];
+---
+
+<section id="experience" class="bg-transparent py-20 md:py-28" data-accordion-section>
+  <div class="section-container">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+
+      <div class="lg:col-span-4 lg:sticky lg:top-32">
+        <h2 class="text-4xl md:text-6xl font-semibold tracking-[-0.025em] text-white mb-6 leading-[1.1]">
+          Professional Experience
+        </h2>
+        <p class="text-[17px] leading-[1.5] tracking-[-0.011em] text-white/60 font-normal mb-6">
+          Internships where I worked on machine learning, backend systems, web apps, and workflow automation.
+        </p>
+        <button
+          type="button"
+          data-accordion-toggle-all
+          class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-4 py-2 text-xs font-medium text-white/70 transition-colors hover:border-white/30 hover:bg-white/[0.08] hover:text-white cursor-pointer"
+        >
+          Expand all
+        </button>
+      </div>
+
+      <div class="lg:col-span-8 space-y-4">
+        {experiences.map((exp) => {
+          const panelId = `exp-panel-${exp.id}`;
+          return (
+            <div
+              data-accordion-item
+              class="bg-white/5 backdrop-blur-xl rounded-3xl border border-white/10 shadow-sm transition-all duration-300 hover:border-white/20 overflow-hidden"
+            >
+              <button
+                type="button"
+                data-accordion-trigger
+                aria-expanded="false"
+                aria-controls={panelId}
+                class="w-full text-left p-5 md:p-6 flex items-start justify-between gap-4 cursor-pointer group"
+              >
+                <div class="flex items-start gap-4 min-w-0">
+                  <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center shrink-0 overflow-hidden p-1.5 border border-white/5 mt-0.5">
+                    {exp.logo ? (
+                      <img
+                        src={exp.logo}
+                        alt={exp.logoAlt}
+                        loading="lazy"
+                        decoding="async"
+                        class="w-full h-full object-contain"
+                      />
+                    ) : (
+                      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 256 256" class="text-white/60" aria-hidden="true">
+                        <path d="M240,208H224V96a16,16,0,0,0-16-16H168V32a16,16,0,0,0-24.88-13.32l-104,69.34A16,16,0,0,0,32,101.33V208H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM208,96V208H168V96ZM48,101.33,152,32V208H48ZM80,120v16a8,8,0,0,1-16,0V120a8,8,0,0,1,16,0Zm32,0v16a8,8,0,0,1-16,0V120a8,8,0,0,1,16,0Zm-32,48v16a8,8,0,0,1-16,0V168a8,8,0,0,1,16,0Zm32,0v16a8,8,0,0,1-16,0V168a8,8,0,0,1,16,0Z" />
+                      </svg>
+                    )}
+                  </div>
+
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                      <h3 class="text-lg md:text-xl font-semibold text-white tracking-tight">
+                        {exp.title}
+                      </h3>
+                      <span class="bg-white/10 text-white/60 px-2.5 py-0.5 rounded-full text-[10px] font-medium uppercase tracking-widest border border-white/5">
+                        {exp.type}
+                      </span>
+                    </div>
+
+                    <p class="text-sm md:text-base text-white/75 font-medium mt-0.5">
+                      {exp.company}
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-x-5 gap-y-1.5 mt-2.5 text-[11px] font-medium text-white/40 uppercase tracking-wider">
+                      <span class="inline-flex items-center gap-1.5">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true">
+                          <path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z" />
+                        </svg>
+                        <span>{exp.date}</span>
+                      </span>
+                      <span class="inline-flex items-center gap-1.5">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true">
+                          <path d="M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z" />
+                        </svg>
+                        <span>{exp.location}</span>
+                      </span>
+                      <span class="inline-flex items-center gap-1.5">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true">
+                          <path d="M232,168h-8V72a24,24,0,0,0-24-24H56A24,24,0,0,0,32,72v96H24a8,8,0,0,0-8,8v16a24,24,0,0,0,24,24H216a24,24,0,0,0,24-24V176A8,8,0,0,0,232,168ZM48,72a8,8,0,0,1,8-8H200a8,8,0,0,1,8,8v96H48ZM224,192a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8v-8H224Z" />
+                        </svg>
+                        <span>{exp.workMode}</span>
+                      </span>
+                    </div>
+
+                    <p data-accordion-summary class="text-xs md:text-sm text-white/55 mt-3 leading-relaxed line-clamp-1">
+                      {exp.summary}
+                    </p>
+                  </div>
+                </div>
+
+                <span
+                  data-accordion-chevron
+                  class="w-9 h-9 rounded-full border border-white/10 bg-white/[0.03] flex items-center justify-center shrink-0 text-white/60 group-hover:text-white group-hover:border-white/25 transition-all duration-300 mt-0.5"
+                  aria-hidden="true"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 256 256">
+                    <path d="M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z" />
+                  </svg>
+                </span>
+              </button>
+
+              <div
+                id={panelId}
+                data-accordion-panel
+                class="grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-300 ease-out"
+              >
+                <div class="overflow-hidden">
+                  <div class="px-5 pb-5 md:px-6 md:pb-6 pt-4 border-t border-white/10">
+                    <ul class="list-disc pl-5 text-white/55 text-sm md:text-base leading-relaxed mb-5 font-medium space-y-2">
+                      {exp.description.map((bullet) => (
+                        <li>{bullet}</li>
+                      ))}
+                    </ul>
+
+                    <div class="flex flex-wrap gap-1.5">
+                      {exp.skills.map((skill) => (
+                        <span class="bg-white/5 border border-white/5 text-white/55 px-3 py-1 rounded-full text-xs font-medium transition-colors hover:bg-white/10 hover:text-white">
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const initAccordionSections = () => {
+    document.querySelectorAll<HTMLElement>('[data-accordion-section]').forEach((section) => {
+      if (section.dataset.accordionReady === 'true') return;
+      section.dataset.accordionReady = 'true';
+
+      const items = Array.from(section.querySelectorAll<HTMLElement>('[data-accordion-item]'));
+      const toggleAllBtn = section.querySelector<HTMLButtonElement>('[data-accordion-toggle-all]');
+
+      const setItemState = (item: HTMLElement, open: boolean) => {
+        const trigger = item.querySelector<HTMLButtonElement>('[data-accordion-trigger]');
+        const panel = item.querySelector<HTMLElement>('[data-accordion-panel]');
+        const chevron = item.querySelector<HTMLElement>('[data-accordion-chevron]');
+        const summary = item.querySelector<HTMLElement>('[data-accordion-summary]');
+
+        trigger?.setAttribute('aria-expanded', String(open));
+        panel?.classList.toggle('grid-rows-[1fr]', open);
+        panel?.classList.toggle('opacity-100', open);
+        panel?.classList.toggle('grid-rows-[0fr]', !open);
+        panel?.classList.toggle('opacity-0', !open);
+        chevron?.classList.toggle('rotate-180', open);
+        summary?.classList.toggle('hidden', open);
+      };
+
+      const syncToggleAllLabel = () => {
+        if (!toggleAllBtn) return;
+        const allOpen = items.every(
+          (item) => item.querySelector<HTMLButtonElement>('[data-accordion-trigger]')?.getAttribute('aria-expanded') === 'true'
+        );
+        toggleAllBtn.textContent = allOpen ? 'Collapse all' : 'Expand all';
+      };
+
+      items.forEach((item) => {
+        const trigger = item.querySelector<HTMLButtonElement>('[data-accordion-trigger]');
+        trigger?.addEventListener('click', () => {
+          const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+          setItemState(item, !isOpen);
+          syncToggleAllLabel();
+        });
+      });
+
+      toggleAllBtn?.addEventListener('click', () => {
+        const allOpen = items.every(
+          (item) => item.querySelector<HTMLButtonElement>('[data-accordion-trigger]')?.getAttribute('aria-expanded') === 'true'
+        );
+        items.forEach((item) => setItemState(item, !allOpen));
+        syncToggleAllLabel();
+      });
+    });
+  };
+
+  initAccordionSections();
+</script>

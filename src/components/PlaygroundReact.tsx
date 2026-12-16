@@ -123,11 +123,11 @@ export default function PlaygroundReact() {
         
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-neutral-900 dark:text-white mb-4">
+          <h1 className="text-4xl sm:text-5xl font-semibold tracking-[-0.025em] text-[#111111] dark:text-white mb-4">
             Playground
           </h1>
-          <p className="text-base text-neutral-600 dark:text-white/60 font-light leading-relaxed">
-            Interactive client-side tools, data utilities, and predictive models.
+          <p className="text-[17px] sm:text-[18px] text-[#111111]/80 dark:text-white/70 font-normal leading-[1.5] tracking-[-0.011em]">
+            Small browser-based tools and utilities that run locally on your device.
           </p>
         </div>
 
